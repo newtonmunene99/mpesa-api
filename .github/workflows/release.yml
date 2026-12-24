@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: voidzero-dev/setup-vp@v1.21.2
+      - uses: voidzero-dev/setup-vp@v1.23.1
         with:
           node-version: '24'
           cache: true
@@ -28,7 +28,7 @@ jobs:
         run: |
           args=$(node scripts/release-tag.ts)
           echo "args=$args" >> "$GITHUB_OUTPUT"
-      - uses: changesets/action@v2.1.2
+      - uses: changesets/action@v2.2.0
         with:
           # Formats the generated changelog, which otherwise fails vp check on the version PR.
           version-script: pnpm run version-packages
